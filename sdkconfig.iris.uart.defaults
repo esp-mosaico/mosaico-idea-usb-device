@@ -1,0 +1,16 @@
+# Default development control: SDK UART-only profile, shared with UART0 logs.
+# No Iris port is opened on Wi-Fi.
+# UART0's board console uses TX59/RX58. -1 preserves those existing console pins.
+# CONFIG_ESP_IRIS_TRANSPORT_USB is not set
+# CONFIG_ESP_IRIS_TRANSPORT_USB_SERIAL_JTAG is not set
+CONFIG_ESP_IRIS_TRANSPORT_UART=y
+# CONFIG_ESP_IRIS_TRANSPORT_TCP is not set
+# CONFIG_ESP_IRIS_DATA_LINK is not set
+# No product REPL consumes RX; Iris is the sole UART input reader.
+# CONFIG_ESP_IRIS_CONSOLE_EXTERNAL_INPUT is not set
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+CONFIG_ESP_IRIS_UART_NUM=0
+CONFIG_ESP_IRIS_UART_BAUDRATE=115200
+CONFIG_ESP_IRIS_UART_TX_GPIO=-1
+CONFIG_ESP_IRIS_UART_RX_GPIO=-1

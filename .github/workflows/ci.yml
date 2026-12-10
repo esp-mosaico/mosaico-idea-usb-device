@@ -1,0 +1,71 @@
+name: Host CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host-tests-linux:
+    name: Host UI, Image & Skill Gate (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install host test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential zlib1g-dev
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pillow numpy
+
+      - name: Build host UI preview library and run 154-frame walk
+        run: |
+          bash tools/build_host.sh
+          python3 tools/sim_walk.py
+
+      - name: Run zero-IDF storage image overlay tests
+        run: python3 components/usbd_storage/tests/test_image.py
+
+      - name: Run tools & open-source Skill export/hygiene tests
+        run: PYTHONPATH=tools python3 -m unittest discover -s tools/tests -v
+
+      - name: Syntax check shell and Python scripts
+        run: |
+          bash -n tools/build.sh tools/build_host.sh tools/install.sh tools/device_regression.sh \
+            tools/port_display/build.sh tools/port_display/package.sh tools/port_display/test.sh
+          python3 -m py_compile \
+            .agents/skills/esp-mosaico-usb-device-kit/scripts/export_components.py \
+            tools/sim_walk.py tools/port_mirror.py tools/audio_loop.py \
+            tools/prepare_vui_capacity.py
+
+  macos-port-display:
+    name: PORT Display Regression & Package (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install libusb
+        run: brew install libusb
+
+      - name: Run native PORT Display lifecycle and pixel tests
+        run: bash tools/port_display/test.sh
+
+      - name: Package PORT Display (.dmg and .zip smoke build)
+        run: bash tools/port_display/package.sh --out dist --arch native --sign adhoc
+
+      - name: Upload macOS smoke packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: port-display-macos-smoke
+          path: dist/
+          retention-days: 7

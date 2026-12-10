@@ -1,0 +1,4 @@
+# Pinned IDF 7b9cc1ac + mosaico-tools v0.4.x splash bootloader exceeds the
+# fixed 24 KiB window (0x6000) by 288 B at ERROR log level; keep all loader
+# features (QIO, NVS intent, rollback, USB DMA stop, LCD splash) intact.
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y

@@ -1,0 +1,2 @@
+# Preserve empty unified-diff context lines and their pinned patch hashes.
+tools/patches/*.patch -whitespace

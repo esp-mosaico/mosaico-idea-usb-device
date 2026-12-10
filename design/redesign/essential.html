@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PORT — 极简仪器</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./essential.css">
+  <link rel="stylesheet" href="./vibe-wifi.css">
+  <script type="module" src="./essential.js"></script>
+</head>
+<body>
+  <div class="essential-studio">
+    <header class="essential-masthead">
+      <a class="wordmark" href="./essential.html" aria-label="PORT Essential">PORT<span>®</span></a>
+      <div class="essential-edition"><span>A / ESSENTIAL</span><span data-copy="edition">极简仪器 · 使用流程优化</span></div>
+      <div class="language-switch" role="group" aria-label="语言"><button type="button" data-language="zh" aria-pressed="true">中</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
+    </header>
+    <div class="essential-workbench">
+      <aside class="essential-sidebar">
+        <p class="eyebrow">LESS, BUT READY.</p>
+        <h1 data-copy="heading">一根线，<br>各就各位。</h1>
+        <nav id="page-nav" class="essential-nav" aria-label="预览页面"></nav>
+        <p class="essential-resolution">480 × 480 <span data-copy="resolutionNote">原生设备画面</span></p>
+      </aside>
+      <main class="essential-main">
+        <div class="essential-scenarios">
+          <span class="simulation-label"><i></i><span data-copy="simulation">模拟状态</span></span>
+          <label><span data-copy="computer">电脑</span><select id="usb-scenario" aria-label="电脑连接"><option value="live" data-copy="active">已连接 · 使用中</option><option value="idle" data-copy="idle">已连接 · 空闲</option><option value="offline" data-copy="unplugged">未连接</option></select></label>
+          <label id="feed-control" hidden><span data-copy="picture">画面</span><select id="display-feed" aria-label="显示画面"><option value="waiting" data-copy="waitingFeed">等待</option><option value="live" data-copy="liveFeed">显示中</option><option value="permission" data-copy="permissionFeed">需要授权</option><option value="driver" data-copy="driverFeed">需要驱动</option></select></label>
+          <label id="module-control" hidden><span data-copy="cameraModule">摄像头模块</span><select id="camera-module" aria-label="摄像头模块"><option value="present" data-copy="modulePresent">已插入</option><option value="missing" data-copy="moduleMissing">未插入</option></select></label>
+          <label id="camera-host-control" hidden><span data-copy="cameraHostFeed">电脑取流</span><select id="camera-host-feed" aria-label="电脑取流"><option value="real" data-copy="feedReal">实拍</option><option value="sign" data-copy="feedSign">信号牌</option><option value="both" data-copy="feedBoth">两路同时</option><option value="none" data-copy="feedNone">未取流</option></select></label>
+          <label id="audio-host-control" hidden><span data-copy="audioHostFeed">音频使用</span><select id="audio-host-feed" aria-label="音频使用"><option value="both" data-copy="audioBoth">播放和收音</option><option value="output" data-copy="audioOutput">仅播放</option><option value="input" data-copy="audioInput">仅收音</option><option value="none" data-copy="audioNone">未使用</option></select></label>
+          <label id="wifi-control" hidden><span>Wi-Fi</span><select id="wifi-scenario" aria-label="Wi-Fi 状态"><option value="connected" data-copy="wifiConnected">已连接</option><option value="none" data-copy="wifiNone">尚未配置</option><option value="lost" data-copy="wifiLost">连接中断</option></select></label>
+          <button type="button" data-command="reset" class="reset-button" data-copy="reset">重置</button>
+        </div>
+        <div class="essential-preview">
+          <div class="device-viewport"><div id="essential-screen" class="device device-a" role="group" aria-label="PORT 极简仪器设备原型"></div></div>
+          <div class="essential-device-tools"><button type="button" data-command="back" aria-label="模拟 AI 返回键"><span class="physical-key">AI</span><span data-copy="backKey">返回</span></button><span data-copy="keyHint">键盘 A 返回 · Esc 关闭弹层</span></div>
+        </div>
+        <details id="join-controls" class="essential-exceptions" hidden><summary data-copy="joinDemo">连接结果演示</summary><label><span data-copy="nextJoin">下次连接</span><select id="join-outcome" aria-label="模拟连接结果"><option value="success" data-copy="joinSuccess">成功</option><option value="password" data-copy="joinWrongPassword">密码错误</option><option value="missing" data-copy="joinNotFound">找不到网络</option></select></label></details>
+        <p id="input-storage-note" class="essential-storage-note" role="status" hidden></p>
+      </main>
+    </div>
+    <footer class="essential-footer"><span class="footer-dot"></span><span data-copy="prototypeNote">可交互原型 · 所有画面与连接均为模拟，不会操作真实设备。</span><span class="essential-signature">DESIGNED FOR ESP-MOSAICO</span></footer>
+    <div id="essential-announcer" class="sr-only" aria-live="polite"></div>
+  </div>
+</body>
+</html>

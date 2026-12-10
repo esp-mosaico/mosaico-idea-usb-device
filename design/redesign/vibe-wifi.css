@@ -1,0 +1,60 @@
+/* Vibe Mode 0.3 Wi-Fi / entry geometry and palette, scoped to the shared flow. */
+#essential-screen.uses-vibe-wifi { --bg:#090a0b; --fg:#f3f4f2; --dim:#b2b7ba; --surface:#191b1d; --border:#3d4145; --accent:#ff6439; background:var(--bg); }
+.vibe-icon { object-fit:contain; display:block; flex:none; }
+.device .vibe-header { position:absolute; inset:0 0 auto; display:block; height:96px; padding:0; }
+#essential-screen .vibe-header>.header-icon { position:absolute; left:16px; top:20px; width:56px; height:56px; border-radius:50%; background:#272a2d; display:grid; place-items:center; padding:0; }
+#essential-screen .vibe-header>.header-icon:last-child:not(:first-child) { left:auto; right:16px; }
+.vibe-header .icon { width:32px; height:32px; }
+.vibe-header>h2 { position:absolute; left:88px; top:29px; right:24px; height:40px; line-height:40px; font-size:30px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; }
+.vibe-header:has([data-action=scan])>h2 { right:88px; }
+.vibe-wifi-body { position:absolute; inset:96px 16px 0; }
+.device .vibe-network-row { display:flex; align-items:center; gap:16px; width:100%; height:80px; min-height:80px; padding:8px 14px; border:0; border-radius:20px; background:#191b1d; text-align:left; }
+.vibe-row-icon { display:grid; place-items:center; width:52px; height:52px; background:#272a2d; border-radius:16px; flex:none; }
+.vibe-row-icon>.icon { width:38px; height:38px; }
+.vibe-row-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:1px; }
+.vibe-row-title { display:block; font-size:24px; font-weight:500; line-height:34px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vibe-row-sub { display:block; font-size:20px; line-height:28px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vibe-row-sub.is-connected { color:#83dcaa; }
+.vibe-network-row>.icon { width:20px; height:20px; }
+.vibe-network-row>.icon+.icon { margin-left:-6px; }
+.vibe-network-section { position:absolute; left:16px; top:98px; right:8px; line-height:30px; height:30px; font-size:20px; color:var(--dim); }
+.vibe-network-list { position:absolute; left:0; right:0; top:132px; bottom:38px; display:flex; flex-direction:column; gap:8px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#767b7e #191b1d; padding-bottom:12px; mask-image:linear-gradient(#000 calc(100% - 16px),transparent); }
+.vibe-network-list::-webkit-scrollbar { width:4px; }
+.vibe-network-list::-webkit-scrollbar-thumb { background:#767b7e; border-radius:3px; }
+.vibe-network-list .vibe-network-row { flex:none; }
+.vibe-wifi-footnote { position:absolute; bottom:10px; left:8px; right:8px; font-size:20px; color:var(--dim); line-height:28px; text-align:center; pointer-events:none; }
+.vibe-detail-body { position:absolute; top:96px; left:16px; right:16px; bottom:24px; display:flex; flex-direction:column; }
+.vibe-info-card { border-radius:20px; background:var(--surface); padding:0 16px; margin:0; }
+.vibe-info-card>div { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:64px; }
+.vibe-info-card>div+div { border-top:1px solid var(--border); }
+.vibe-info-card dt { color:var(--dim); font-size:20px; flex:none; }
+.vibe-info-card dd { font-size:22px; text-align:right; margin:0; }
+.vibe-detail-note { padding:16px 8px 0; font-size:20px; line-height:1.45; color:var(--dim); }
+.vibe-detail-actions { display:flex; gap:12px; margin-top:auto; }
+.device .vibe-detail-actions>button { flex:1; min-height:64px; display:flex; align-items:center; justify-content:center; gap:10px; }
+.device .vibe-detail-actions>.vibe-forget { color:#ff8a85; border-color:#5f3636; background:var(--surface); }
+.vibe-forget>.icon { width:24px; height:24px; }
+.vibe-password-body { position:absolute; inset:96px 0 0; }
+.vibe-password-field { position:absolute; left:16px; top:0; width:448px; height:64px; border-radius:20px; background:var(--surface); display:flex; align-items:center; }
+.vibe-password-field:focus-within { outline:1px solid var(--border); }
+.vibe-password-field>input { border:0; outline:0; min-width:0; flex:1; width:100%; padding:0 0 0 20px; background:transparent; color:var(--fg); font:24px var(--font); }
+.vibe-password-field>input::placeholder { color:var(--dim); opacity:1; }
+.vibe-password-field>input:focus-visible { outline:0; }
+.device .vibe-password-field>button { display:grid; place-items:center; width:72px; height:64px; flex:none; padding:0; }
+.vibe-password-field .icon { width:32px; height:32px; }
+.vibe-password-note.ess-password-message { position:absolute; top:72px; left:32px; right:24px; margin:0!important; min-height:53px; height:auto; display:flex; align-items:flex-start; gap:10px; font-size:20px; line-height:27px; white-space:normal; color:var(--dim); }
+.vibe-password-note.error { color:#ff8a85; }
+.vibe-password-note.is-joining { color:var(--accent); }
+.vibe-spinner { width:22px; height:22px; border:2px solid #ff64394d; border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite; flex:none; margin-top:2px; }
+.vibe-keyboard { position:absolute; left:0; top:128px; width:480px; height:233px; touch-action:manipulation; user-select:none; }
+#essential-screen .vibe-key { position:absolute; height:50px; border:0; border-radius:8px; background:#272a2d; color:var(--fg); font-size:24px; padding:0; }
+.device .vibe-key:active:not(:disabled) { background:#555a5e; transform:none; }
+.vibe-key>.icon { width:28px; height:28px; margin:auto; }
+.vibe-function { font-size:20px!important; }
+.vibe-function[aria-pressed=true] { background:var(--fg); color:var(--bg); }
+.device .vibe-go { font-size:20px; }
+.device .vibe-go.is-ready { background:var(--fg); color:var(--bg); }
+.device .vibe-key:disabled { opacity:.38; }
+.device .vibe-keyboard.is-joining .vibe-key { opacity:.35; }
+.vibe-key[data-action=type]:not([data-value=" "]):active::after { content:attr(data-value); position:absolute; z-index:5; left:50%; bottom:58px; transform:translateX(-50%); min-width:52px; height:64px; border-radius:12px; display:grid; place-items:center; font-size:32px; background:#f3f4f2; color:#090a0b; box-shadow:0 4px 20px #0008; pointer-events:none; }
+@media (prefers-reduced-motion:reduce) { .vibe-spinner { animation:none; } }

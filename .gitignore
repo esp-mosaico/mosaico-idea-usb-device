@@ -1,0 +1,13 @@
+build/
+build-*/
+dist/
+managed_components/
+.codex-runs/
+__pycache__/
+*.pyc
+.gateway/
+.DS_Store
+*.dmg
+*.pkg
+*.irisfw
+*.p12

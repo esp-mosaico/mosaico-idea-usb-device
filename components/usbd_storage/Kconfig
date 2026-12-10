@@ -1,0 +1,13 @@
+menu "USB Device storage"
+
+    config USBD_STORAGE_MIB
+        int "Capacity of a newly created USB disk (MiB)"
+        range 4 96
+        default 32
+        help
+            Allocate this capacity inside the existing NAND LittleFS volume.
+            Existing USB disks retain the capacity stored in their manifest.
+            Creation requires additional free space for LittleFS metadata and
+            copy-on-write operations and never reformats existing media.
+
+endmenu

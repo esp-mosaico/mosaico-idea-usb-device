@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "workspace": {
+    "projects_dir": ".",
+    "default_project": ".",
+    "run_dir": ".codex-runs/mosaico"
+  },
+  "dependencies": {
+    "bsp": "../../src/esp-mosaico-vibe/submodule/esp-mosaico-bsp",
+    "esp_iris": "../../src/esp-mosaico-vibe/submodule/esp-mosaico-utils/ESP-Iris",
+    "utils": "../../src/esp-mosaico-vibe/submodule/esp-mosaico-utils",
+    "tools": "../../src/esp-mosaico-vibe/submodule/esp-mosaico-utils/mosaico-tools"
+  },
+  "build": {
+    "runner": "builtin"
+  },
+  "devices": [
+    {
+      "id": "esp-mosaico",
+      "name": "ESP-Mosaico",
+      "target": "esp32s31",
+      "status": "supported",
+      "default": true,
+      "preview_target": true,
+      "recovery_usb_ids": [
+        {
+          "vid": "0x303a",
+          "pid": "0x0020",
+          "product": "ESP32-S31"
+        }
+      ]
+    }
+  ]
+}
