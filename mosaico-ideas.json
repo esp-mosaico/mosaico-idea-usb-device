@@ -1,0 +1,59 @@
+{
+  "schema": "mosaico-ideas/project-release/1",
+  "project": {
+    "title": "USB 外设",
+    "content_type": "software",
+    "category_id": 30,
+    "boards": [],
+    "tags": [
+      "usb-device",
+      "display",
+      "uac",
+      "uvc",
+      "hid",
+      "ncm",
+      "msc",
+      "tools"
+    ],
+    "external_links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/esp-mosaico/mosaico-idea-usb-device",
+        "platform": "github"
+      },
+      {
+        "label": "Display Drivers & macOS App",
+        "url": "https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest",
+        "platform": "github"
+      }
+    ]
+  },
+  "firmware": "build/usb_device-system-update.irisfw",
+  "website": {
+    "readme": "website/README.md",
+    "changelog": "website/CHANGELOG.md",
+    "covers": [
+      "website/covers/cover-hero.png",
+      "website/covers/cover-modes.png"
+    ]
+  },
+  "device": {
+    "default_locale": "zh-CN",
+    "presentations": {
+      "zh-CN": {
+        "mode": "generate",
+        "name": "USB 外设",
+        "description": "将 ESP-Mosaico 变为 6 合 1 高速 USB 外设：副屏投屏、UAC1 声卡、双路 UVC 摄像头、键鼠宏键、CDC-NCM 网卡与 32 MiB U 盘。",
+        "font": "device/NotoSansSC-Idea.otf",
+        "icon": "device/icon.png"
+      },
+      "en": {
+        "mode": "generate",
+        "name": "USB Device",
+        "description": "6-in-1 High-Speed USB peripheral for ESP-Mosaico: display, UAC1 audio, dual UVC camera, HID input, CDC-NCM network and USB drive.",
+        "font": "ui/fonts/MosaicoText.ttf",
+        "icon": "device/icon.png"
+      }
+    }
+  }
+}
