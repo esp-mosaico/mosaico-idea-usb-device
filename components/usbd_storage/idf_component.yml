@@ -1,0 +1,7 @@
+description: Zero-format 32 MiB FAT16 USB disk backed by retained SPI-NAND with Dhara GC, ECC cache, and CRC32 overlay log
+license: Apache-2.0
+dependencies:
+  idf: ">=6.2"
+  joltwallet/littlefs: "==1.23.0"
+  espressif/spi_nand_flash: "==1.4.4"
+  espressif/dhara: "==1.1.0"

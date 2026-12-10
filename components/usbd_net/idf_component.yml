@@ -1,0 +1,5 @@
+description: Non-blocking Wi-Fi STA with Vibe Mode fallback, mDNS/SNTP, and optional usbx CDC-NCM L2 bridge
+license: Apache-2.0
+dependencies:
+  idf: ">=6.2"
+  espressif/mdns: "==1.12.0"

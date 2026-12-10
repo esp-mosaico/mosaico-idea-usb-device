@@ -1,0 +1,4 @@
+description: Zero-dependency shared value types for ESP-Mosaico USB Device firmware and host simulator
+license: Apache-2.0
+dependencies:
+  idf: ">=6.2"

@@ -1,0 +1,4 @@
+description: Dual-stream UVC camera service (real sensor CAM 1 + VGA Sign CAM 2) with single capture owner and async preview worker
+license: Apache-2.0
+dependencies:
+  idf: ">=6.2"

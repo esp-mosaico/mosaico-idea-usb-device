@@ -14,8 +14,8 @@ CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
 CONFIG_FACTORY_RECOVERY_BOOT_GPIO=7
 CONFIG_FACTORY_RECOVERY_BOOT_DEBOUNCE_MS=50
 
-# PORT owns USB High-Speed for its USB functions. Keep the native console on
-# UART; select the Iris control profile through tools/build.sh, not USB/USJ.
+# USB Device owns USB High-Speed for its peripheral functions. Keep the native
+# console on UART; select the Iris control profile through tools/build.sh, not USB/USJ.
 CONFIG_ESP_CONSOLE_UART_DEFAULT=y
 # CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG is not set
 CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
@@ -46,8 +46,7 @@ CONFIG_ESP_IRIS_MEDIA_BUFFER_PSRAM=y
 # ESP-Mosaico 480x480 CO5300 QSPI display. GSP presents through
 # esp_display_present; the BSP still pulls LVGL as a dependency.
 CONFIG_BSP_CO5300_ENABLE_TE=y
-# PORT's UI, ticks and video run on the GSP render task; 12 KB overflowed
-# (core dump of 0.2.7: "stack overflow in task vibe_ui").
+# UI, ticks, and video run on the GSP render task; 20 KiB provides stack headroom.
 CONFIG_ESP_GSP_RENDER_TASK_STACK_SIZE=20480
 CONFIG_LV_CONF_SKIP=y
 CONFIG_LV_COLOR_DEPTH_16=y
@@ -78,12 +77,11 @@ CONFIG_LITTLEFS_LOOKAHEAD_SIZE=8192
 CONFIG_LITTLEFS_MALLOC_STRATEGY_SPIRAM=y
 # CONFIG_LITTLEFS_USE_MTIME is not set
 
-
-# Wi-Fi station for the development link, kept out of internal RAM where possible
+# Wi-Fi station for network/development links, kept out of internal RAM where possible
 CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
 CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=4
 CONFIG_ESP_WIFI_RX_BA_WIN=6
-# 32 static TX buffers left the board without Wi-Fi (0.2.34)
+# 16 static TX buffers preserve internal DMA RAM headroom for reliable Wi-Fi startup.
 CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM=16
 CONFIG_ESP_WIFI_IRAM_OPT=n
 CONFIG_ESP_WIFI_RX_IRAM_OPT=n
@@ -96,7 +94,7 @@ CONFIG_ESP_WIFI_NVS_ENABLED=n
 CONFIG_CODEC_ES8311_SUPPORT=y
 
 # CAMERA: factory VGA default plus each sensor's native maximum USB format.
-# Its D2 shares a pad with USB Serial/JTAG, which PORT does not use.
+# Its D2 shares a pad with USB Serial/JTAG, which USB Device does not use.
 CONFIG_MOSAICO_MODULE_CAMERA=y
 # CONFIG_CAMERA_SC101IOT_DVP_YUV422_480X640_15FPS is not set
 CONFIG_CAMERA_SC101IOT_DVP_YUV422_640X480_15FPS=y

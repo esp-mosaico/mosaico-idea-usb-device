@@ -1,0 +1,5 @@
+description: Pure-C 480x480 RGB565 device UI, vendored VUI Wi-Fi renderer, and zero-hardware host preview simulator
+license: Apache-2.0
+dependencies:
+  idf: ">=6.2"
+  espressif/zlib: "==1.3.2~2"

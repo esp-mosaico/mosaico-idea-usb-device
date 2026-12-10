@@ -32,6 +32,8 @@ class ExportComponentsTests(unittest.TestCase):
             comp_dir = ROOT / "components" / name
             self.assertTrue(comp_dir.is_dir(), f"Missing component dir: {comp_dir}")
             self.assertTrue((comp_dir / "CMakeLists.txt").is_file(), f"Missing CMakeLists.txt in {comp_dir}")
+            self.assertTrue((comp_dir / "idf_component.yml").is_file(), f"Missing idf_component.yml in {comp_dir}")
+            self.assertTrue((comp_dir / "README.md").is_file(), f"Missing README.md in {comp_dir}")
 
     def test_every_recipe_dry_run_is_acyclic_and_complete(self):
         data = json.loads(self.run_exporter("--list", "--json").stdout)
@@ -105,7 +107,12 @@ class ExportComponentsTests(unittest.TestCase):
         required = [
             ROOT / "LICENSE",
             ROOT / "README.md",
+            ROOT / "README_CN.md",
+            ROOT / "components/README.md",
             ROOT / "AGENTS.md",
+            ROOT / "mosaico-ideas.json",
+            ROOT / "website/README.md",
+            ROOT / "website/CHANGELOG.md",
             ROOT / "tools/port_display/package.sh",
             ROOT / ".github/workflows/ci.yml",
             ROOT / ".github/workflows/release-display-host.yml",
@@ -115,6 +122,38 @@ class ExportComponentsTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             match = forbidden.search(text)
             self.assertIsNone(match, f"Forbidden personal/internal string in {path}: {match.group(0) if match else ''}")
+
+        # Verify zero broken relative links and anchors in Markdown docs.
+        def slugify(heading: str) -> str:
+            s = heading.strip().lower()
+            s = re.sub(r"[`*_~]", "", s)
+            s = re.sub(r"[^\w\u4e00-\u9fff -]", "", s)
+            return s.replace(" ", "-")
+
+        md_files = [
+            md for md in ROOT.rglob("*.md")
+            if not any(part in md.parts for part in ("build", "build-host", "build-test", "managed_components", ".git"))
+        ]
+        headings = {
+            md.resolve(): {
+                slugify(hm.group(1))
+                for line in md.read_text(encoding="utf-8", errors="replace").splitlines()
+                if (hm := re.match(r"^#{1,6}\s+(.+)$", line))
+            }
+            for md in md_files
+        }
+        link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+        for md in md_files:
+            for m in link_re.finditer(md.read_text(encoding="utf-8", errors="replace")):
+                raw = m.group(1).strip()
+                if raw.startswith(("http://", "https://", "mailto:")):
+                    continue
+                file_part, _, anchor = raw.partition("#")
+                target = md.resolve() if not file_part else (md.parent / file_part).resolve()
+                if file_part:
+                    self.assertTrue(target.exists(), f"Broken relative Markdown link in {md}: {raw}")
+                if anchor and target in headings:
+                    self.assertIn(anchor.lower(), headings[target], f"Broken Markdown anchor in {md}: {raw}")
 
 
 if __name__ == "__main__":

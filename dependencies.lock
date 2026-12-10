@@ -374,7 +374,7 @@ dependencies:
     component_hash: e1e7e6991193c41ed6c9fc386702aa7821433319e7aa9c3147cd3236310cd69c
     dependencies: []
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     targets:
     - esp32
@@ -674,12 +674,14 @@ dependencies:
 direct_dependencies:
 - esp-mosaico-bsp
 - esp_iris
+- espressif/bmi270_sensor
 - espressif/dhara
 - espressif/esp-gsp
 - espressif/esp_cam_sensor
 - espressif/esp_display_present
 - espressif/esp_lcd_touch_cst9220
 - espressif/esp_lv_decoder
+- espressif/esp_new_jpeg
 - espressif/esp_video
 - espressif/freetype
 - espressif/libpng
@@ -694,6 +696,6 @@ direct_dependencies:
 - lvgl/lvgl
 - mosaico_module_camera
 - mosaico_module_mgr
-manifest_hash: 7560e1b1f7b075c1634776cc8f6e18dbd9a9d1dee211d6eb51e5696f734d081f
+manifest_hash: 7dd107bccca1b8c06a02c3c90b60050e43535b748fc5cb23b081dab8cf1b96dc
 target: esp32s31
 version: 3.0.0

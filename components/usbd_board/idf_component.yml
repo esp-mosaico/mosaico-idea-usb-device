@@ -1,0 +1,4 @@
+description: ESP-Mosaico AI/Boot keys, haptic feedback, brightness, Vibe Mode preference inheritance, and wear-checked NVS helpers
+license: Apache-2.0
+dependencies:
+  idf: ">=6.2"

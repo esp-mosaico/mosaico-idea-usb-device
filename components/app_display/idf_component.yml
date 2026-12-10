@@ -1,0 +1,6 @@
+description: ESP-Mosaico CO5300 480x480 QSPI OLED display and touch adapter for esp-gsp
+license: Apache-2.0
+dependencies:
+  idf: ">=6.2"
+  espressif/esp-gsp: "==1.5.1"
+  espressif/esp_display_present: "==1.2.0"

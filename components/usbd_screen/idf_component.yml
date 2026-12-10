@@ -1,0 +1,4 @@
+description: Callback-driven hardware JPEG ESP-Iris screenshot backend decoupled from UI, GSP, and camera state
+license: Apache-2.0
+dependencies:
+  idf: ">=6.2"

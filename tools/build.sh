@@ -1,5 +1,6 @@
 #!/bin/bash
-# Device build of PORT and its System Update bundle.
+# SPDX-License-Identifier: Apache-2.0
+# Device build of ESP-Mosaico USB Device and its System Update bundle.
 #   tools/build.sh [build dir] [extra idf.py args...]
 #   PORT_IRIS_CONTROL=tcp tools/build.sh     # optional Wi-Fi TCP control (unauthenticated LAN access)
 # The default is UART0 control at 115200 on every invocation, including a retained TCP build.

@@ -1,3 +1,5 @@
+description: Single-port runtime-switchable High-Speed USB Device stack for ESP32-S31 (Display, Audio, Camera, HID, NCM, MSC)
+license: Apache-2.0
 dependencies:
   idf: ">=6.2"
   espressif/tinyusb: "==0.21.0~2"

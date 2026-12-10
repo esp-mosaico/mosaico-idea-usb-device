@@ -1,9 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
 cmake_minimum_required(VERSION 3.16)
 
-# PORT is its own project. An esp-mosaico-vibe checkout supplies the framework (Recovery component,
-# System Update packaging, GSP tools, ESP-Iris and the BSP) and is only read, never modified. Point
-# ESP_MOSAICO_VIBE at another checkout with -DESP_MOSAICO_VIBE=... or the environment; the default is the
-# demo_coding workspace layout (demo/usb-device -> src/esp-mosaico-vibe).
+# ESP-Mosaico USB Device is a standalone ESP-IDF project. An esp-mosaico-vibe
+# checkout supplies the framework (Recovery component, System Update packaging,
+# GSP tools, ESP-Iris, and the BSP) and is only read, never modified. Point
+# ESP_MOSAICO_VIBE at another checkout with -DESP_MOSAICO_VIBE=... or via the
+# environment; the default matches the workspace layout (demo/usb-device -> src/esp-mosaico-vibe).
 if(NOT ESP_MOSAICO_VIBE AND DEFINED ENV{ESP_MOSAICO_VIBE})
     set(ESP_MOSAICO_VIBE "$ENV{ESP_MOSAICO_VIBE}")
 endif()
@@ -28,7 +30,7 @@ set(usbd_iris_control_default "uart")
 if(DEFINED ENV{PORT_IRIS_CONTROL})
     set(usbd_iris_control_default "$ENV{PORT_IRIS_CONTROL}")
 endif()
-set(PORT_IRIS_CONTROL "${usbd_iris_control_default}" CACHE STRING "PORT development control transport: tcp or uart")
+set(PORT_IRIS_CONTROL "${usbd_iris_control_default}" CACHE STRING "ESP-Iris development control transport: tcp or uart")
 set_property(CACHE PORT_IRIS_CONTROL PROPERTY STRINGS tcp uart)
 if(NOT PORT_IRIS_CONTROL MATCHES "^(tcp|uart)$")
     message(FATAL_ERROR "PORT_IRIS_CONTROL must be tcp or uart (got '${PORT_IRIS_CONTROL}')")
@@ -46,7 +48,7 @@ list(APPEND EXTRA_COMPONENT_DIRS
     "${MOSAICO_UTILS_ROOT}/mosaico-tools/components/esp_mosaico_app_recovery"
     "${MOSAICO_UTILS_ROOT}/mosaico-tools/components/esp_mosaico_gsp_bundle"
     "${MOSAICO_UTILS_ROOT}/mosaico-tools/components/esp_mosaico_gsp_iris")
-# PORT owns OTG USB; both control choices disable Iris USB/USJ at runtime.
+# USB Device owns OTG USB; both control choices disable Iris USB/USJ at runtime.
 # This declares the SDK profile. The pinned IDF's early requirements process
 # still uses full dependencies; see docs/iris-control.md for the unused wrapper.
 set(ESP_IRIS_BUILD_PROFILE "${PORT_IRIS_CONTROL}" CACHE STRING "ESP-Iris dependency profile" FORCE)
@@ -60,14 +62,14 @@ if(PORT_IRIS_CONTROL STREQUAL "uart")
        NOT CONFIG_ESP_IRIS_UART_NUM EQUAL 0 OR NOT CONFIG_ESP_IRIS_UART_BAUDRATE EQUAL 115200 OR
        NOT CONFIG_ESP_CONSOLE_UART_BAUDRATE EQUAL 115200 OR
        NOT CONFIG_ESP_IRIS_UART_TX_GPIO EQUAL -1 OR NOT CONFIG_ESP_IRIS_UART_RX_GPIO EQUAL -1)
-        message(FATAL_ERROR "PORT UART control requires its UART-only defaults. Run tools/build.sh to refresh retained settings.")
+        message(FATAL_ERROR "UART control requires its UART-only defaults. Run tools/build.sh to refresh retained settings.")
     endif()
 elseif(NOT CONFIG_ESP_IRIS_TRANSPORT_TCP OR CONFIG_ESP_IRIS_TRANSPORT_UART OR
        CONFIG_ESP_IRIS_TRANSPORT_USB OR CONFIG_ESP_IRIS_TRANSPORT_USB_SERIAL_JTAG)
-    message(FATAL_ERROR "PORT TCP control requires its TCP-only defaults. Run PORT_IRIS_CONTROL=tcp tools/build.sh to refresh retained settings.")
+    message(FATAL_ERROR "TCP control requires its TCP-only defaults. Run PORT_IRIS_CONTROL=tcp tools/build.sh to refresh retained settings.")
 endif()
 if(CONFIG_ESP_IRIS_MAX_RPC_HANDLERS LESS 16)
-    message(FATAL_ERROR "PORT requires 16 native/framework RPC slots. Run tools/build.sh to refresh owned settings.")
+    message(FATAL_ERROR "USB Device requires 16 native/framework RPC slots. Run tools/build.sh to refresh owned settings.")
 endif()
 if(NOT CONFIG_CAMERA_SC101IOT_DVP_YUV422_640X480_15FPS OR
    NOT CONFIG_CAMERA_SC101IOT_DVP_DEFAULT_FMT_YUV422_640X480_15FPS OR
@@ -79,7 +81,7 @@ if(NOT CONFIG_CAMERA_SC101IOT_DVP_YUV422_640X480_15FPS OR
    NOT CONFIG_I2C_ISR_IRAM_SAFE OR
    NOT CONFIG_FREERTOS_SUPPORT_STATIC_ALLOCATION OR
    NOT CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM)
-    message(FATAL_ERROR "PORT requires factory camera defaults, native HD formats and its PSRAM task settings. Run tools/build.sh to refresh the owned settings.")
+    message(FATAL_ERROR "USB Device requires factory camera defaults, native HD formats, and PSRAM task settings. Run tools/build.sh to refresh owned settings.")
 endif()
 # Reuse the factory camera backports in generated private build sources only.
 include("${CMAKE_CURRENT_LIST_DIR}/tools/cmake/camera_dependencies.cmake")
