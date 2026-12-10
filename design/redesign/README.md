@@ -30,7 +30,7 @@ browser build step is required.
   `tools/gen_essential_help.mjs` for the native UI.
 - `vibe-wifi.mjs`, `vibe-wifi.css`: Vibe layout adapter; asset provenance is in
   [vibe/README.md](vibe/README.md). Native integration is documented separately
-  in [VIBE_WIFI.md](../../components/port_ui/VIBE_WIFI.md).
+  in [VIBE_WIFI.md](../../components/usbd_ui/VIBE_WIFI.md).
 - `../strings.mjs`, `../glyphs.mjs`: shared native vocabulary. `../export.mjs`
   streams it directly to `tools/gen_ui.py` without a rendered-frame directory.
   Font regeneration is documented in

@@ -27,7 +27,8 @@ This open-source skill lives directly inside the repository at
 so any developer or AI agent cloning this repo can discover, inspect, and reuse
 its **11 acyclic ESP-IDF components** without local machine dependencies.
 
-- **Repository components root**: `components/` (relative to the cloned `usb-device` repo root)
+- **Open-source repository**: https://github.com/esp-mosaico/mosaico-idea-usb-device
+- **Repository components root**: `components/` (relative to the cloned `mosaico-idea-usb-device` repo root)
 - **Thin application composition example**: `main/main.c` + `main/usbd_gsp.c`
 - **Build-time SDK / camera patches**: `tools/cmake/` + `tools/patch_*.py`
 - **Companion macOS virtual-display host**: `tools/port_display/`

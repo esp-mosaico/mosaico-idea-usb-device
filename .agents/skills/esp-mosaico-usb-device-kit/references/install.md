@@ -19,13 +19,17 @@ skill is discovered automatically:
 
 ## Option B: Reuse this skill in another project
 
-To let your AI agent reference this kit while working inside a **different**
-ESP-Mosaico / ESP32-S31 repository, either symlink or copy the skill folder
-from your clone of `usb-device`:
+Install directly with the universal Agent Skills CLI from GitHub:
 
 ```bash
-# Replace with the path where you cloned this repository
-USB_DEVICE_REPO="/path/to/usb-device"
+npx skills add esp-mosaico/mosaico-idea-usb-device --skill esp-mosaico-usb-device-kit
+```
+
+Or clone [esp-mosaico/mosaico-idea-usb-device](https://github.com/esp-mosaico/mosaico-idea-usb-device) and copy/symlink the skill folder into your **other** ESP-Mosaico / ESP32-S31 repository:
+
+```bash
+git clone https://github.com/esp-mosaico/mosaico-idea-usb-device.git
+USB_DEVICE_REPO="$(pwd)/mosaico-idea-usb-device"
 SRC="$USB_DEVICE_REPO/.agents/skills/esp-mosaico-usb-device-kit"
 
 # Example 1: Add to another project's repo-local skills

@@ -61,23 +61,55 @@
 
 ---
 
-## English Overview
+## English Guide
 
-**ESP-Mosaico USB Device** turns ESP-Mosaico (ESP32-S31) into a single-port, runtime-switchable **6-in-1 High-Speed USB peripheral**—no reboot needed when switching modes:
+**ESP-Mosaico USB Device** turns ESP-Mosaico (ESP32-S31) into a single-port, runtime-switchable **6-in-1 High-Speed USB peripheral**—switch between modes right on the board's HOME screen with no reboot. Every function has its own USB PID under VID `0x303A` so Windows and macOS never collide on cached driver bindings.
 
-- **DISPLAY (`0x2986`)**: 480×480 RGB565 secondary monitor (`usb_extend_screen` protocol) + 5-point HID touch + UAC2 audio. Requires the signed [Espressif Windows IDD driver](https://dl.espressif.com/AE/esp-iot-solution/xfz1986_usb_graphic_250224_rc_sign.exe) on Windows 10/11 or the Universal **PORT Display.app** from [GitHub Releases](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest) on macOS 11+.
-- **AUDIO (`0x82A5`)**: Driver-free UAC1 High-Speed 48 kHz / 16-bit audio interface with APLL clocking, 16.16 HS feedback, 24-band live spectrum, and independent speaker/mic mutes.
-- **CAMERA (`0x82A2`)**: Driver-free dual UVC MJPEG streams—real sensor camera (OV3640 / SC101IOT optional left-slot module) plus VGA desktop Sign/Draw canvas.
-- **INPUT (`0x82A3`)**: Driver-free HID trackpad (gestures & drag) + customizable 3×3 macro keypad with Mac/Windows shortcut layouts.
-- **NETWORK (`0x82A4`)**: Driver-free CDC-NCM USB Ethernet bridge backed by the board's Wi-Fi station.
-- **STORAGE (`0x82A6`)**: Driver-free writable 32 MiB FAT16 USB drive isolated under `/nand/usb-port/udisk` with zero-format coexistence alongside Vibe Mode.
-- **Returning to Vibe Mode**: Open **Settings → Device Details → Vibe Mode**, or hold the **AI key while powering on**.
+> **Important: Returning to Vibe Mode**
+>
+> While USB Device runs, the board's USB-C port is owned by the active USB peripheral function and will not enumerate as an ESP-Iris device. To switch or install another IDEA, return to Vibe Mode at any time via:
+> 1. **In-app**: Open **Settings → Device Details → Vibe Mode**.
+> 2. **Hardware fallback**: Power off or reset, then **hold the AI key while powering on**.
+
+### Quick Start & Display Drivers
+
+Only **DISPLAY** mode (`0x2986`) requires host software; **AUDIO**, **CAMERA**, **INPUT**, **NETWORK**, and **STORAGE** are completely driver-free on Windows and macOS.
+
+1. Install and launch **USB Device** from Vibe Mode, then connect to a **USB 2.0 High Speed (480 Mbps)** port or hub using a data-capable USB-C cable.
+2. Tap any mode card on HOME to switch functions live without rebooting.
+3. For **DISPLAY** mode, install the host software for your OS:
+
+| Host OS | Required Software | Download |
+| --- | --- | --- |
+| **Windows 10 / 11** | Espressif signed IDD virtual display driver (`usb_extend_screen`) | [Official Espressif CDN](https://dl.espressif.com/AE/esp-iot-solution/xfz1986_usb_graphic_250224_rc_sign.exe) · [GitHub Releases mirror & SHA256SUMS](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest) |
+| **macOS 11+ (Apple Silicon & Intel)** | **PORT Display.app** menu-bar companion app (480×480 virtual display + touch; no kernel extension) | [GitHub Releases Universal `.dmg` / `.zip`](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest) |
+
+- **macOS Gatekeeper & permissions**: After dragging `PORT Display.app` to `/Applications`, if macOS blocks the community ad-hoc build, run once:
+  ```sh
+  xattr -dr com.apple.quarantine "/Applications/PORT Display.app"
+  ```
+  Then enable **Screen & System Audio Recording** (and **Accessibility** for touch control) in System Settings › Privacy & Security.
+- **Required hardware**: ESP-Mosaico board (ESP32-S31) + High-Speed USB-C data cable. **Optional**: plug an ESP-Mosaico camera module (OV3640 / SC101IOT) into the left slot to unlock real-sensor CAM 1 streaming (CAM 2 Sign/Draw works without a camera module).
+
+### 6 High-Speed USB Modes
+
+- **01 · DISPLAY (`0x2986`)**: 480×480 RGB565 secondary monitor (up to 30 fps) + 5-point HID touchscreen + UAC2 speaker/mic. Tap/drag controls the PC; **Boot key** acts as right mouse button; short-press **AI key** returns to controls.
+- **02 · AUDIO (`0x82A5`)**: Driver-free UAC1 High-Speed 48 kHz / 16-bit audio interface with APLL clocking, 16.16 HS feedback, 24-band live spectrum, and independent speaker/mic hardware mute.
+- **03 · CAMERA (`0x82A2`)**: Driver-free dual UVC MJPEG streams—real sensor camera (OV3640 up to 2048×1536, SC101IOT up to 1280×720 HW JPEG, optional motion/color overlay & light) plus VGA Sign/Draw canvas (`CLOCK` / `ON AIR` / `BRB` / `DRAW`; both cameras appear on Windows/Linux, primary sensor on macOS).
+- **04 · INPUT (`0x82A3`)**: Driver-free HID multi-gesture trackpad (tap, two-finger right-click/scroll, hold-drag) + customizable 3×3 macro keypad (18 actions, persistent Mac `⌘` / Windows `Ctrl` layouts).
+- **05 · NETWORK (`0x82A4`)**: Driver-free CDC-NCM USB Ethernet bridge backed by the board's Wi-Fi station MAC; send UDP `PORT STOP` to port `19773` to exit NETWORK remotely.
+- **06 · STORAGE (`0x82A6`)**: Driver-free writable 32 MiB FAT16 USB drive backed by `/nand/usb-port/udisk` (`format_if_mount_failed=false`, sharded image + CRC32 overlay log) with safe zero-format coexistence alongside Vibe Mode.
+
+### Source Code, Licenses & Font Attributions
+
+- **Open-source repository & reusable 11-component kit**: [esp-mosaico/mosaico-idea-usb-device](https://github.com/esp-mosaico/mosaico-idea-usb-device) ([Apache License 2.0](https://github.com/esp-mosaico/mosaico-idea-usb-device/blob/main/LICENSE))
+- **Bundled fonts (SIL Open Font License 1.1)**: [Inter](https://github.com/rsms/inter), [Archivo](https://github.com/Omnibus-Type/Archivo), [Doto](https://github.com/oliverlalan/Doto) (Black), and [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) (subset)
 
 ---
 
 ## 开源许可与字体致谢
 
-- **应用源码与模块化组件库**：[Apache License 2.0](https://github.com/esp-mosaico/mosaico-idea-usb-device/blob/main/LICENSE)（仓库内置 11 个无环 ESP-IDF 组件与开源跨 Agent Skill，欢迎复用）
+- **开源代码仓库与 11 组件复用套件**：[esp-mosaico/mosaico-idea-usb-device](https://github.com/esp-mosaico/mosaico-idea-usb-device)（[Apache License 2.0](https://github.com/esp-mosaico/mosaico-idea-usb-device/blob/main/LICENSE)）
 - **内置字体许可（SIL Open Font License 1.1）**：
   - [Inter](https://github.com/rsms/inter) & [Archivo](https://github.com/Omnibus-Type/Archivo)
   - [Doto](https://github.com/oliverlalan/Doto)（Black）

@@ -1,14 +1,81 @@
-# ESP-Mosaico USB Device
+# ESP-Mosaico USB Device（USB 外设）
 
-*(Formerly codenamed **PORT**; preserves runtime NVS namespace `"port"` and `/nand/usb-port/udisk` data backward compatibility for already-flashed boards.)*
+![ESP-Mosaico USB Device](website/covers/cover-hero.png)
 
-Current release: **v0.1.0**. STORAGE exposes a writable FAT USB drive backed
-by a separate NAND volume; see [storage integration](components/usbd_storage/README.md).
-AUDIO uses UAC1 for PC and Mosaico hosts;
-DISPLAY retains its separate UAC2 interface. Camera teardown releases its RCC
-reference and coordinates stopped capture generations before reopening.
+[中文文档](#中文文档) · [English](#english) · [Mosaico Ideas 用户手册](website/README.md) · [更新日志 / Changelog](website/CHANGELOG.md) · [投屏驱动与 macOS 应用下载（Releases）](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest)
 
-## Display Mode Drivers & Companion App
+**ESP-Mosaico USB Device**（曾用代号 **PORT**）是一款面向 **ESP-Mosaico（ESP32-S31）** 的开源 **6 合 1 单口高速 USB 外设**，支持在机身屏幕上免重启实时切换 6 种 USB 设备模式，采用 11 组件无环模块化架构并内置跨平台 AI Agent Skill，当前版本 **v0.1.0**（Apache License 2.0）。
+
+> **向后兼容说明**：保留已烧录老设备的运行时 NVS 命名空间 `"port"` 与 SPI-NAND 存储路径 `/nand/usb-port/udisk`，直刷升级零数据丢失。
+
+---
+
+## 中文文档
+
+### 6 大高速 USB 模式（单口运行时热切换，免重启）
+
+![ESP-Mosaico USB Device 6 Modes](website/covers/cover-modes.png)
+
+每个功能分配独立 USB PID（VID `0x303A`），避免 Windows / macOS 驱动绑定冲突。请接入 **USB 2.0 高速（480 Mbps）** 接口或 Hub：
+
+| # | 模式 | 电脑端识别设备 | USB PID | macOS | Windows |
+|---|---|---|---|---|---|
+| 01 | **DISPLAY** | 480×480 RGB565 副屏（`udisp`）+ 5 点 HID 触控 + UAC2 扬声器/麦克风 | `0x2986` | 菜单栏伴侣应用 `PORT Display.app` | 乐鑫官方签名版 IDD 驱动 |
+| 02 | **AUDIO** | UAC1 高速声卡（48 kHz / 16-bit 立体声，APLL 时钟 + 24 频段频谱） | `0x82A5` | 系统免驱 | 系统免驱 |
+| 03 | **CAMERA** | 双路 UVC MJPEG 摄像头（实拍主摄 OV3640/SC101IOT + VGA 桌面信号牌/画板） | `0x82A2` | 系统免驱（仅主摄） | 系统免驱（双路均支持） |
+| 04 | **INPUT** | HID 多指触控板 + 可自定义 3×3 宏键盘（支持 Mac / Windows 快捷键切换） | `0x82A3` | 系统免驱 | 系统免驱 |
+| 05 | **NETWORK** | CDC-NCM 高速 USB 网卡（二层桥接板载 Wi-Fi Station MAC） | `0x82A4` | 系统免驱 | 系统免驱（Win10/11 内置 UsbNcm） |
+| 06 | **STORAGE** | USB MSC 可读写 FAT16 U 盘（默认 32 MiB，与 Vibe Mode 零格式化安全共存） | `0x82A6` | 系统免驱 | 系统免驱 |
+
+### 投屏驱动与伴侣应用下载（仅 DISPLAY 模式需要）
+
+其余 5 大模式（AUDIO / CAMERA / INPUT / NETWORK / STORAGE）均走系统内置类驱动，无需安装任何软件：
+
+| 平台 | 所需软件 | 下载与安装 |
+|---|---|---|
+| **Windows 10 / 11** | 乐鑫签名版 IDD 虚拟显示驱动（`esp-iot-solution` `usb_extend_screen`） | 官方 CDN：[xfz1986_usb_graphic_250224_rc_sign.exe](https://dl.espressif.com/AE/esp-iot-solution/xfz1986_usb_graphic_250224_rc_sign.exe) · [GitHub Releases 镜像与 SHA256SUMS](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest) |
+| **macOS 11+（Apple Silicon & Intel）** | **PORT Display.app** 菜单栏伴侣应用（480×480 虚拟副屏 + 触控，无需内核驱动） | [GitHub Releases 通用安装包（`.dmg` / `.zip`）](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest) · 或源码本地编译 `tools/port_display/build.sh --install` |
+| **Linux** | 暂未提供虚拟副屏宿主 | 测试发图/区域投屏脚本：`tools/port_mirror.py` |
+
+> **macOS 首次启动提示**：拖入 `/Applications` 后若社区自签名包被 Gatekeeper 拦截，在终端执行一次：
+> ```sh
+> xattr -dr com.apple.quarantine "/Applications/PORT Display.app"
+> ```
+> 并在「系统设置 → 隐私与安全性」授予 **录屏与系统录音**（需要触摸控制 Mac 时一并授予 **辅助功能**）。维护者可通过 [`.github/workflows/release-display-host.yml`](.github/workflows/release-display-host.yml) 自动发布 Universal 通用安装包，或本地运行 `tools/port_display/package.sh` 打包。
+
+### 如何返回 Vibe Mode
+
+运行本应用期间，板载 USB-C 接口由本应用接管，连接电脑不再枚举为 ESP-Iris 设备：
+1. **应用内切换**：点击主屏右上角 **设置（Settings）→ 设备详情 → Vibe Mode**。
+2. **硬件按键兜底**：关机或复位后，**按住机身 AI 键开机**即可强制进入 Vibe Mode。
+
+### 模块化复用与开源 AI Agent Skill
+
+全部硬件驱动、USB 设备协议栈、安全存储、相机流水线、网络桥接与板级服务已拆分为 **`components/` 下 11 个无环 ESP-IDF 组件**，`main/` 仅保留极薄胶水层（[`main/main.c`](main/main.c) + [`main/usbd_gsp.c`](main/usbd_gsp.c)）。同时内置标准跨 Agent Skill（[`.agents/skills/esp-mosaico-usb-device-kit/`](.agents/skills/esp-mosaico-usb-device-kit/SKILL.md)，含 `.claude/skills/` 软链与依赖导出器 `scripts/export_components.py`）：
+
+```bash
+# 一键安装到其他项目的 AI Agent（Antigravity / Codex / Cursor / Claude Code）
+npx skills add esp-mosaico/mosaico-idea-usb-device --skill esp-mosaico-usb-device-kit
+
+# 或按需导出最小组件子集（如仅导出 USB 协议栈、安全 U 盘、硬件 JPEG、Wi-Fi 等）
+python3 .agents/skills/esp-mosaico-usb-device-kit/scripts/export_components.py --list
+python3 .agents/skills/esp-mosaico-usb-device-kit/scripts/export_components.py --recipe usb-storage --target /path/to/my-app
+```
+
+### 快速构建与离线验证
+
+- **编译固件**：`tools/build.sh`（默认 UART0 Iris 控制；需要 Wi-Fi TCP 调试时用 `PORT_IRIS_CONTROL=tcp tools/build.sh`），要求钉死版 ESP-IDF（`7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe`）与只读的 `ESP_MOSAICO_VIBE` 框架目录。
+- **离线宿主测试**（无需硬件）：`bash tools/build_host.sh && python3.13 tools/sim_walk.py`、`bash components/usbx/tests/test.sh`、`python3 tools/test_camera.py`、`bash tools/port_display/test.sh`、`PYTHONPATH=tools python3.13 -m unittest discover -s tools/tests -v`。
+
+详细技术说明、硬件控制与排障文档见下方英文完整文档与 [Mosaico Ideas 用户手册](website/README.md)。
+
+---
+
+## English
+
+Current release: **v0.1.0** *(formerly codenamed **PORT**; preserves runtime NVS namespace `"port"` and `/nand/usb-port/udisk` compatibility for already-flashed boards)*. STORAGE exposes a writable FAT16 USB drive backed by a separate NAND volume; see [storage integration](components/usbd_storage/README.md). AUDIO uses UAC1 for PC and Mosaico hosts; DISPLAY retains its separate UAC2 interface. Camera teardown releases its RCC reference and coordinates stopped capture generations before reopening.
+
+### Display Mode Drivers & Companion App
 
 Only **DISPLAY** mode (USB PID `0x2986`) requires host software; **AUDIO**, **CAMERA**, **INPUT**, **NETWORK**, and **STORAGE** all use built-in Windows/macOS class drivers.
 
