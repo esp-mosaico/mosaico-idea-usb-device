@@ -11,9 +11,9 @@ on:
         required: true
         type: string
       mirror_windows_idd:
-        description: "Also mirror the signed Espressif Windows IDD driver (.exe) into Release assets"
+        description: "Optional: mirror the signed Espressif Windows IDD driver (.exe) into Release assets (default false: link official CDN)"
         required: false
-        default: true
+        default: false
         type: boolean
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
             MIRROR_WIN="${{ inputs.mirror_windows_idd }}"
           else
             TAG="${GITHUB_REF_NAME}"
-            MIRROR_WIN="true"
+            MIRROR_WIN="false"
           fi
           APP_VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' tools/port_display/Info.plist)"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
@@ -146,10 +146,12 @@ jobs:
               - Grant **Screen & System Audio Recording** (and **Accessibility** for touch control) in macOS Privacy & Security.
           """) + adhoc_note + textwrap.dedent(f"""
               ### Windows 10 / 11
-              - Install the Espressif signed IDD virtual display driver (`esp-iot-solution` `usb_extend_screen`):
-                - Official Espressif CDN: [`{win_file}`]({win_url})
-                - Mirrored in this Release's assets (verify against `SHA256SUMS.txt`).
+              - Install the Espressif signed IDD virtual display driver (`esp-iot-solution` `usb_extend_screen`) directly from Espressif's official CDN:
+                - [`{win_file}`]({win_url})
               - Plug in the board in **DISPLAY** mode; Windows adds a 480×480 monitor.
+
+              ### Third-Party License Notice
+              - `PORT Display.app` is licensed under Apache-2.0 and statically links `libusb` (`v1.0.30`, LGPL-2.1-or-later; source: https://github.com/libusb/libusb/releases/tag/v1.0.30). Complete source code and relinking instructions are included in `THIRD_PARTY_LICENSES.md` inside both the repository and the `.dmg`/`.app` bundle.
 
               ### Checksums
               ```

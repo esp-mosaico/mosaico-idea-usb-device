@@ -35,7 +35,7 @@
 
 | 平台 | 所需软件 | 下载与安装 |
 |---|---|---|
-| **Windows 10 / 11** | 乐鑫官方签名版 IDD 虚拟显示驱动（`esp-iot-solution` `usb_extend_screen`） | 乐鑫官方 CDN：[xfz1986_usb_graphic_250224_rc_sign.exe](https://dl.espressif.com/AE/esp-iot-solution/xfz1986_usb_graphic_250224_rc_sign.exe) · [GitHub Releases 镜像与 SHA256SUMS](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest) |
+| **Windows 10 / 11** | 乐鑫官方签名版 IDD 虚拟显示驱动（`esp-iot-solution` `usb_extend_screen`） | 乐鑫官方 CDN：[xfz1986_usb_graphic_250224_rc_sign.exe](https://dl.espressif.com/AE/esp-iot-solution/xfz1986_usb_graphic_250224_rc_sign.exe) |
 | **macOS 11+（Apple Silicon & Intel）** | **PORT Display.app** 菜单栏伴侣应用（虚拟 480×480 副屏 + 触控，无需内核扩展） | [GitHub Releases 通用安装包（`.dmg` / `.zip`）](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest) · 或本地源码编译 `tools/port_display/build.sh --install` |
 | **Linux** | 暂未提供虚拟副屏宿主 | 测试发图/区域投屏脚本：`tools/port_mirror.py` |
 
@@ -142,4 +142,5 @@ PYTHONPATH=tools python3.13 -m unittest discover -s tools/tests -v
 ## 开源许可与字体致谢
 
 - **项目源码**：[Apache License 2.0](LICENSE)
+- **第三方许可声明（`libusb` LGPL-2.1-or-later、TinyUSB/DWC2 MIT、SIL OFL 1.1 字体）**：[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)
 - **内置字体（SIL Open Font License 1.1）**：详见 [`ui/fonts/README.md`](ui/fonts/README.md)（[Inter](https://github.com/rsms/inter)、[Archivo](https://github.com/Omnibus-Type/Archivo)、[Doto](https://github.com/oliverlalan/Doto)、[Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC)）

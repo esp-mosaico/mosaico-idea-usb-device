@@ -117,7 +117,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 APP="$WORK/PORT Display.app"
 BIN="$APP/Contents/MacOS/PORT Display"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
 clang -fobjc-arc -O2 -Wall -Werror -mmacosx-version-min=11.0 \
     "${ARCH_FLAGS[@]}" \
@@ -126,6 +126,8 @@ clang -fobjc-arc -O2 -Wall -Werror -mmacosx-version-min=11.0 \
     -framework ApplicationServices -Wl,-w \
     -o "$BIN"
 cp Info.plist "$APP/Contents/Info.plist"
+cp "$SCRIPT_DIR/../../LICENSE" "$APP/Contents/Resources/LICENSE"
+cp "$SCRIPT_DIR/../../THIRD_PARTY_LICENSES.md" "$APP/Contents/Resources/THIRD_PARTY_LICENSES.md"
 
 # Fail closed if any non-system dynamic library (e.g. Homebrew) was linked.
 # Actual dylib lines are tab-indented; Mach-O slice headers (for universal binaries) are not.
@@ -214,6 +216,7 @@ fi
 DMG_STAGE="$WORK/dmg-stage"
 mkdir -p "$DMG_STAGE"
 cp -R "$APP" "$DMG_STAGE/"
+cp "$SCRIPT_DIR/../../THIRD_PARTY_LICENSES.md" "$DMG_STAGE/THIRD_PARTY_LICENSES.md"
 ln -s /Applications "$DMG_STAGE/Applications"
 hdiutil create -volname "PORT Display ${VERSION}" -srcfolder "$DMG_STAGE" -ov -format UDZO "$DMG_PATH" >/dev/null
 

@@ -35,7 +35,7 @@ Only **DISPLAY** mode (`0x2986`) requires host software; **AUDIO**, **CAMERA**, 
 
 | Platform | Required Software | Download / Build |
 |---|---|---|
-| **Windows 10 / 11** | Espressif signed IDD virtual display driver (`esp-iot-solution` `usb_extend_screen`) | Official Espressif CDN: [xfz1986_usb_graphic_250224_rc_sign.exe](https://dl.espressif.com/AE/esp-iot-solution/xfz1986_usb_graphic_250224_rc_sign.exe) · Mirror + `SHA256SUMS.txt` on [GitHub Releases](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest) |
+| **Windows 10 / 11** | Espressif signed IDD virtual display driver (`esp-iot-solution` `usb_extend_screen`) | Official Espressif CDN: [xfz1986_usb_graphic_250224_rc_sign.exe](https://dl.espressif.com/AE/esp-iot-solution/xfz1986_usb_graphic_250224_rc_sign.exe) |
 | **macOS 11+ (Apple Silicon & Intel)** | **PORT Display.app** menu-bar companion app (virtual 480×480 display + touch; no kernel extension) | Prebuilt Universal `.dmg`/`.zip` on [GitHub Releases](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest), or build locally with `tools/port_display/build.sh --install` |
 | **Linux** | No virtual-display host yet | Test card / region mirror script: `tools/port_mirror.py` |
 
@@ -215,4 +215,5 @@ Windows/Linux host compatibility, physical Boot-key handling, and Mac sleep/wake
 ## License & Font Attributions
 
 - **Source code**: [Apache License 2.0](LICENSE)
+- **Third-party notices (`libusb` LGPL-2.1-or-later, TinyUSB/DWC2 MIT, SIL OFL 1.1 fonts)**: [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)
 - **Bundled fonts (SIL Open Font License 1.1)**: see [`ui/fonts/README.md`](ui/fonts/README.md) ([Inter](https://github.com/rsms/inter), [Archivo](https://github.com/Omnibus-Type/Archivo), [Doto](https://github.com/oliverlalan/Doto), [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC))
