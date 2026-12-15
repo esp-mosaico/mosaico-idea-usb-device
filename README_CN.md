@@ -1,12 +1,17 @@
-# ESP-Mosaico USB Device（USB 外设）
+| 支持的芯片 | ESP32-S31 |
+| ---------- | --------- |
 
-[English](README.md) | [Mosaico Ideas 用户手册](website/README.md) | [更新日志](website/CHANGELOG.md) | [投屏驱动与 Releases 下载](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest)
+# ESP-Mosaico USB 外设
 
-![ESP-Mosaico USB Device](website/covers/cover-hero.png)
+* [English Version](./README.md)
 
-**ESP-Mosaico USB Device**（曾用代号 **PORT**）是一款面向 **ESP-Mosaico（ESP32-S31）** 的开源 **6 合 1 单口高速 USB 外设**。在机身主屏上即可免重启实时切换 6 种 USB 设备模式，采用 11 组件无环模块化 ESP-IDF 架构，并附带可跨项目复用的 AI Agent Skill。
+![ESP-Mosaico USB 外设](website/covers/cover-hero.png)
 
-当前版本：**v0.1.0**（ESP-Mosaico / ESP32-S31，Apache License 2.0）。
+**ESP-Mosaico USB 外设**（曾用代号 **PORT**）是一款面向 **ESP-Mosaico（ESP32-S31）** 的开源 **6 合 1 单口高速 USB 外设**。在机身主屏上即可免重启实时切换 6 种 USB 设备模式，采用 11 组件无环模块化 ESP-IDF 架构，并附带可跨项目复用的 AI Agent Skill。
+
+当前版本：**v0.1.0**（[Apache License 2.0](LICENSE) · [更新日志](website/CHANGELOG.md) · [macOS 投屏应用下载](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest)）。
+
+> **如何返回 Vibe Mode**：运行本应用期间，板载高速 USB-C OTG 口由本应用独占，连接电脑不会枚举为 ESP-Iris 设备。可通过 **设置 → 设备详情 → Vibe Mode** 返回，或在关机/复位后 **按住机身 AI 键开机** 强制进入 Vibe Mode。
 
 > **运行时向后兼容**：完整保留旧版设备的 NVS 命名空间 `"port"`、SPI-NAND 镜像路径 `/nand/usb-port/udisk`、UDP 停播口令 `"PORT STOP"`、各模式 USB VID/PID 以及 macOS `PORT Display.app` Bundle ID，已烧录板子直刷升级不丢配置、不丢 U 盘数据、不重置 macOS 隐私权限。
 
@@ -51,7 +56,7 @@
 
 运行本应用期间，板载高速 USB-C OTG 口由本应用独占，连接电脑不会枚举为 ESP-Iris 设备：
 
-1. **应用内切换**：主屏右上角进入 **设置（SETTINGS）→ 设备详情 → Vibe Mode**。
+1. **应用内切换**：主屏右上角进入 **设置 → 设备详情 → Vibe Mode**。
 2. **硬件按键兜底**：关机或复位后，**按住机身 AI 键开机**即可强制进入 Vibe Mode（恢复 USB Iris）。
 
 ---
@@ -60,7 +65,7 @@
 
 全部驱动、USB 协议栈、安全 SPI-NAND 存储、相机采集、网络桥接与板级服务拆分为 **`components/` 下 11 个无环 ESP-IDF 组件**（均配备独立 `idf_component.yml` 与 `README.md`），`main/` 仅保留极薄的装配入口（[`main/main.c`](main/main.c) + [`main/usbd_gsp.c`](main/usbd_gsp.c)）。
 
-- **组件目录与复用指南**：[`components/README.md`](components/README.md)
+- **组件目录与复用指南**：[`components/README_CN.md`](components/README_CN.md)
 - **开源跨 Agent Skill**：[`.agents/skills/esp-mosaico-usb-device-kit/SKILL.md`](.agents/skills/esp-mosaico-usb-device-kit/SKILL.md)（含 `.claude/skills/esp-mosaico-usb-device-kit` 相对软链与最小依赖导出脚本 `scripts/export_components.py`）
 
 ```sh

@@ -31,7 +31,7 @@ All bundled font files (including derived subsets and rasterized glyph tables) a
 ## 4. Audio & Visual Assets
 
 - **Audio**: No pre-recorded audio files or embedded PCM samples are bundled in this repository. (`tools/macaudio.swift` generates pure mathematical sine test tones at runtime.)
-- **Icons & Covers**: UI icons in `design/redesign/vibe/icons/` derive from Espressif's Apache-2.0 ESP-Mosaico Vibe Mode assets; `device/icon.{svg,png}` and `website/covers/*.png` are original assets generated for this project under Apache-2.0.
+- **Icons & Covers**: UI icons in `design/redesign/vibe/icons/` derive from Espressif's Apache-2.0 ESP-Mosaico Vibe Mode assets; `device/icon.{svg,png}`, `website/covers/*.png`, and `docs/images/en/*.png` are original assets generated for this project under Apache-2.0.
 
 ## 5. External Windows IDD Driver Notice
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #pragma once
 #include "esp_err.h"
 typedef void *usb_phy_handle_t;

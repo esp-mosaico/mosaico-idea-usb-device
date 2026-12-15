@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #pragma once
 #include <pthread.h>
 typedef pthread_mutex_t portMUX_TYPE;

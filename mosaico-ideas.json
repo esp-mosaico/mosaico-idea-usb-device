@@ -22,7 +22,7 @@
         "platform": "github"
       },
       {
-        "label": "Display Drivers & macOS App",
+        "label": "macOS 投屏应用下载",
         "url": "https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest",
         "platform": "github"
       }

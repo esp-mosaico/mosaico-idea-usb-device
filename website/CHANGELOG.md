@@ -1,4 +1,4 @@
-# 更新日志 / Changelog
+# 更新日志
 
 ## 0.1.0
 
@@ -6,7 +6,7 @@
 
 - **6 合 1 运行时免重启切换高速 USB 外设**：集成 DISPLAY（480×480 RGB565 副屏 + HID 触控 + UAC2）、AUDIO（UAC1 48 kHz 声卡 + 24 频段频谱）、CAMERA（双路 UVC 实拍 + 桌面信号牌/画板）、INPUT（多指触控板 + 3×3 宏键盘）、NETWORK（CDC-NCM Wi-Fi 桥接网卡）与 STORAGE（32 MiB 零格式化安全 U 盘）。
 - **11 组件无环模块化架构与开源 Agent Skill**：全部核心能力拆分为 `usbd_*` / `usbx` / `app_display` 独立 ESP-IDF 组件，并附带可跨项目复用的开源 Skill 与导出工具。
-- **跨平台投屏配套发布**：GitHub Releases 同步提供 Apple Silicon + Intel 通用版 `PORT-Display-v1.6-macOS-universal.dmg`/`.zip` 及乐鑫官方签名版 Windows IDD 驱动镜像与 `SHA256SUMS.txt`。
+- **跨平台投屏配套发布**：GitHub Releases 提供 Apple Silicon + Intel 通用版 `PORT-Display-v1.6-macOS-universal.dmg`/`.zip` 及 `SHA256SUMS.txt`（含 `THIRD_PARTY_LICENSES.md`）；Windows 端直接链接乐鑫官方 CDN 签名版 IDD 驱动。
 - **老数据与 Vibe Mode 安全共存**：保留 NVS `"port"` 命名空间与 `/nand/usb-port/udisk` 存储目录向后兼容，严格只读继承 Vibe Mode 偏好并禁用自动格式化。
 
 ### 已完成验证（0.1.0）

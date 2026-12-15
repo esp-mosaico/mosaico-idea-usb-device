@@ -1,4 +1,10 @@
+version: "0.1.0"
 description: Zero-dependency shared value types for ESP-Mosaico USB Device firmware and host simulator
+url: https://github.com/esp-mosaico/mosaico-idea-usb-device
+repository: https://github.com/esp-mosaico/mosaico-idea-usb-device.git
+issues: https://github.com/esp-mosaico/mosaico-idea-usb-device/issues
 license: Apache-2.0
+targets:
+  - esp32s31
 dependencies:
   idf: ">=6.2"

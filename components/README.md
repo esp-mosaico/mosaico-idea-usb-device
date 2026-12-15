@@ -1,5 +1,7 @@
 # Reusable ESP-IDF Components (`components/`)
 
+* [中文版](./README_CN.md)
+
 All hardware drivers, USB Device classes, safe SPI-NAND storage, camera capture, network bridging, and board services in **ESP-Mosaico USB Device** are organized as an **11-component acyclic ESP-IDF DAG**. Every Tier 0 and Tier 1 component has **zero dependency on `usbd_ui` or `main/`** and carries its own `CMakeLists.txt`, `idf_component.yml`, and `README.md`.
 
 ## Component Graph (DAG)

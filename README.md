@@ -1,12 +1,17 @@
+| Supported Targets | ESP32-S31 |
+| ----------------- | --------- |
+
 # ESP-Mosaico USB Device
 
-[简体中文](README_CN.md) | [Mosaico Ideas Guide](website/README.md) | [Changelog](website/CHANGELOG.md) | [Display Drivers & Releases](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest)
+* [中文版](./README_CN.md)
 
-![ESP-Mosaico USB Device](website/covers/cover-hero.png)
+![ESP-Mosaico USB Device](docs/images/en/cover-hero.png)
 
 **ESP-Mosaico USB Device** *(legacy codename: PORT)* turns an **ESP-Mosaico (ESP32-S31)** into a single-port, runtime-switchable **6-in-1 High-Speed USB peripheral**. Choose any function on the board's HOME screen and switch live with no reboot.
 
-Current release: **v0.1.0** for ESP-Mosaico / ESP32-S31 (Apache License 2.0).
+Current release: **v0.1.0** for ESP-Mosaico / ESP32-S31 ([Apache License 2.0](LICENSE) · [Changelog](CHANGELOG.md) · [macOS App Releases](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest)).
+
+> **Returning to Vibe Mode**: While USB Device runs, the board owns the High-Speed USB-C OTG port and does not enumerate as an ESP-Iris device. Return to Vibe Mode via **SETTINGS → Device Details → Vibe Mode**, or **hold the AI key while powering on**.
 
 > **Runtime backward compatibility**: Preserves the NVS namespace `"port"`, SPI-NAND backing directory `/nand/usb-port/udisk`, UDP stop packet `"PORT STOP"`, USB VID/PIDs, and macOS `PORT Display.app` bundle ID so already-flashed devices upgrade without losing saved settings, disk data, or macOS TCC permissions.
 
@@ -14,7 +19,7 @@ Current release: **v0.1.0** for ESP-Mosaico / ESP32-S31 (Apache License 2.0).
 
 ## 6 High-Speed USB Modes
 
-![ESP-Mosaico USB Device 6 Modes](website/covers/cover-modes.png)
+![ESP-Mosaico USB Device 6 Modes](docs/images/en/cover-modes.png)
 
 Vendor ID `0x303A`. Each function uses its own Product ID so hosts never collide on cached driver bindings. The descriptors are **High Speed (480 Mbps)** only: connect through a USB 2.0 High Speed port or hub.
 
@@ -92,7 +97,7 @@ python3 .agents/skills/esp-mosaico-usb-device-kit/scripts/export_components.py -
 
 - **HOME** shows the active mode in a large card and the other modes below it. Open the active card for its controls, or choose another mode to switch. Leaving a mode that is streaming asks first; switching blocks repeated taps.
 - **Back:** the round button top left, a swipe right from the left edge, or a short press of the **AI key**. On the full-screen PC picture in DISPLAY, touches go to the PC, so the AI key returns to the controls. The trackpad's touch surface also belongs to the PC; its header retains Back. The USB function keeps running.
-- **SETTINGS** (gear on HOME): [Wi-Fi](#wi-fi), language (English / 简体中文; initially follows Vibe Mode), brightness, symptom-based help, and device details (firmware version, USB pause/resume, and Vibe Mode).
+- **SETTINGS** (gear on HOME): [Wi-Fi](#wi-fi), language (English / Simplified Chinese; initially follows Vibe Mode), brightness, symptom-based help, and device details (firmware version, USB pause/resume, and Vibe Mode).
 - **HELP** (question mark on control pages): symptom-based three-step troubleshooting checklists.
 - The chosen mode is remembered across reboots, **except NETWORK**: a board that last ran NETWORK boots into the mode used before it (AUDIO on a fresh board).
 - **DISPLAY:** shows a guide until a host streams, then displays the host's picture full screen. Touch clicks and drags; the **Boot key** (left of the USB-C port) is the right mouse button. See [DISPLAY](#display).
@@ -127,8 +132,8 @@ tools/port_display/package.sh --out dist --arch native --sign adhoc   # create .
 
 ### Windows 10 / 11: Espressif IDD Driver
 
-Install the Espressif signed IDD driver for `usb_extend_screen`:
-[xfz1986_usb_graphic_250224_rc_sign.exe](https://dl.espressif.com/AE/esp-iot-solution/xfz1986_usb_graphic_250224_rc_sign.exe) (also mirrored in [GitHub Releases](https://github.com/esp-mosaico/mosaico-idea-usb-device/releases/latest)). Plug in the board in DISPLAY mode and Windows adds a 480×480 monitor.
+Install the Espressif signed IDD driver for `usb_extend_screen` directly from Espressif's official CDN:
+[xfz1986_usb_graphic_250224_rc_sign.exe](https://dl.espressif.com/AE/esp-iot-solution/xfz1986_usb_graphic_250224_rc_sign.exe). Plug in the board in DISPLAY mode and Windows adds a 480×480 monitor.
 
 ---
 

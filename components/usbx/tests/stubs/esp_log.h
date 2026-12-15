@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #pragma once
 #include <stdarg.h>
 static inline void test_log(const char *tag,const char *fmt,...){(void)tag;(void)fmt;}

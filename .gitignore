@@ -8,6 +8,7 @@ __pycache__/
 .gateway/
 .DS_Store
 *.dmg
+*.exe
 *.pkg
 *.irisfw
 *.p12

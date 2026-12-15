@@ -1,4 +1,10 @@
+version: "0.1.0"
 description: Serialized ESP32-S31 hardware JPEG encoder (RGB565 & UYVY) and DMA-aligned PSRAM allocator
+url: https://github.com/esp-mosaico/mosaico-idea-usb-device
+repository: https://github.com/esp-mosaico/mosaico-idea-usb-device.git
+issues: https://github.com/esp-mosaico/mosaico-idea-usb-device/issues
 license: Apache-2.0
+targets:
+  - esp32s31
 dependencies:
   idf: ">=6.2"

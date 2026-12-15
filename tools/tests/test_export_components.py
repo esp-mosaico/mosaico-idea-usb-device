@@ -106,9 +106,12 @@ class ExportComponentsTests(unittest.TestCase):
         forbidden = re.compile(r"/Users/|/home/|C:\\Users\\|[a-z0-9.-]+\.espressif\.cn")
         required = [
             ROOT / "LICENSE",
+            ROOT / "THIRD_PARTY_LICENSES.md",
+            ROOT / "CHANGELOG.md",
             ROOT / "README.md",
             ROOT / "README_CN.md",
             ROOT / "components/README.md",
+            ROOT / "components/README_CN.md",
             ROOT / "AGENTS.md",
             ROOT / "mosaico-ideas.json",
             ROOT / "website/README.md",

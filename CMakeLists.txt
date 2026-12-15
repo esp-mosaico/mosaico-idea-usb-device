@@ -93,3 +93,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/tools/cmake/module_descriptor.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/tools/cmake/restart_dma.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/tools/cmake/i2c_lifecycle.cmake")
 include("${MOSAICO_UTILS_ROOT}/mosaico-tools/cmake/system_update.cmake")
+
+# Register UI resources for native `idf.py flash` as well as System Update bundles.
+esptool_py_flash_to_partition(flash "ui_apps" "${CMAKE_BINARY_DIR}/ui_apps.bin")
+add_dependencies(flash gsp-ui-apps-image)

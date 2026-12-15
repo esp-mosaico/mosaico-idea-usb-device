@@ -155,9 +155,9 @@ jobs:
 
               ### Checksums
               ```
-              {checksums}
+              __CHECKSUMS__
               ```
-          """)
+          """).replace("__CHECKSUMS__", checksums)
           pathlib.Path("dist/RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
           PY
 

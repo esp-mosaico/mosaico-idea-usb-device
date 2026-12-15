@@ -1,6 +1,6 @@
 # Iris control profiles
 
-PORT owns the board's OTG USB port for DISPLAY, AUDIO, CAMERA, INPUT and NETWORK.
+PORT owns the board's OTG USB port for DISPLAY, AUDIO, CAMERA, INPUT, NETWORK and STORAGE.
 Its development control link is selected at build time:
 
 | Build command | Declared SDK profile | Iris control |

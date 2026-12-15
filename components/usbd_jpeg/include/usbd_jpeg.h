@@ -9,6 +9,10 @@
 
 #include "esp_err.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 esp_err_t usbd_jpeg_init(void);
 
 /* Buffers the encoder can read (raw pictures) or write (JPEG). The pinned IDF
@@ -30,3 +34,7 @@ esp_err_t usbd_jpeg_encode_rgb565(const uint16_t *px, int w, int h, int quality,
  * and output/quality/lifetime contract as RGB565; output JPEG sampling is 4:2:2. */
 esp_err_t usbd_jpeg_encode_yuv422(const uint8_t *uyvy, size_t source_bytes, int w, int h,
                                   int quality, uint8_t *out, size_t cap, size_t *size);
+
+#ifdef __cplusplus
+}
+#endif

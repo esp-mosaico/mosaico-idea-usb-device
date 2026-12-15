@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #pragma once
 #include <stdint.h>
 #define ESP_MAC_BASE 0

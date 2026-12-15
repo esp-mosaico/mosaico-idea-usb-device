@@ -10,6 +10,10 @@
 #include "esp_err.h"
 #include "usbd_ui.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 esp_err_t usbd_cam_init(usbd_sign_t sign);
 /* App selection survives USB pause; idle reserves live until module removal. */
 void usbd_cam_selected(bool selected);
@@ -52,3 +56,7 @@ int usbd_cam_capture_recovery_diagnostics(char *out, size_t capacity);
 /* Read-only JSON diagnostics; no sensor handle is borrowed by the caller. */
 int usbd_cam_diagnostics(char *out, size_t capacity);
 int usbd_cam_paint_diagnostics(char *out, size_t capacity);
+
+#ifdef __cplusplus
+}
+#endif

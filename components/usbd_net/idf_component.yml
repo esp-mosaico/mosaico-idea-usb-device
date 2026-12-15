@@ -1,5 +1,11 @@
+version: "0.1.0"
 description: Non-blocking Wi-Fi STA with Vibe Mode fallback, mDNS/SNTP, and optional usbx CDC-NCM L2 bridge
+url: https://github.com/esp-mosaico/mosaico-idea-usb-device
+repository: https://github.com/esp-mosaico/mosaico-idea-usb-device.git
+issues: https://github.com/esp-mosaico/mosaico-idea-usb-device/issues
 license: Apache-2.0
+targets:
+  - esp32s31
 dependencies:
   idf: ">=6.2"
   espressif/mdns: "==1.12.0"
