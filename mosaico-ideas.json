@@ -34,7 +34,10 @@
     "changelog": "website/CHANGELOG.md",
     "covers": [
       "website/covers/cover-hero.png",
-      "website/covers/cover-modes.png"
+      "website/covers/cover-modes.png",
+      "website/covers/cover-display-audio.png",
+      "website/covers/cover-camera-input.png",
+      "website/covers/cover-net-storage.png"
     ]
   },
   "device": {
